@@ -164,9 +164,10 @@ void MainWindow::updateUI() {
         }
     }
 
-    // 3. Update Screen Output (Reading from 0xFF as per assignment rules!)
-    uint8_t screenByte = simulator.getMemory().readCell(0xFF);
-    if (screenByte != 0) {
-        outputDisplay->append(QString(QChar(screenByte)));
+    // 3. Update Screen Output (READ FROM SCREEN OBJECT, NOT MEMORY!)
+    QString screenText = QString::fromStdString(simulator.getScreen().getOutput());
+    if (!screenText.isEmpty()) {
+        outputDisplay->setPlainText(screenText);
     }
+
 }

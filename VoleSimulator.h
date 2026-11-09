@@ -20,6 +20,8 @@ private:
     void runStepByStep();
 
 public:
+    VoleSimulator();
+
     void start();
 
     Memory& getMemory() { return memory; }

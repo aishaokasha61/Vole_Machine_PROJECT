@@ -1,9 +1,8 @@
 #include "Memory.h"
-#include "Screen.h"
+#include "Screen.h" // <--- CRITICAL: Must include Screen.h here!
 #include "Instruction.h"
 #include "HexUtils.h"
 #include <iostream>
-#include <vector>
 
 Memory::Memory() : screenPtr(nullptr) {
     clear();
@@ -13,7 +12,6 @@ void Memory::setScreen(Screen* s) {
     screenPtr = s;
 }
 
-// === CHANGE THIS: getCell -> readCell, int -> uint8_t ===
 uint8_t Memory::readCell(uint8_t address) const {
     if (address < 256) {
         return cells[address];
@@ -25,7 +23,7 @@ void Memory::writeCell(uint8_t address, uint8_t value) {
     if (address < 256) {
         if (address == 0xFF) {
             if (screenPtr) {
-                screenPtr->write(value);
+                screenPtr->write(value); // Send to screen, DO NOT store in cells
             }
         } else {
             cells[address] = value;
@@ -48,17 +46,12 @@ const uint8_t* Memory::getCells() const {
 }
 
 bool Memory::loadProgram(const std::vector<uint8_t>& programBytes, int startAddress) {
-    // Validate address
     if (startAddress < 0 || startAddress >= 0xFF || (startAddress % 2 != 0)) {
         return false;
     }
-
-    // Check if program fits
     if (startAddress + programBytes.size() > 256) {
         return false;
     }
-
-    // Validate opcodes
     for (size_t i = 0; i + 1 < programBytes.size(); i += 2) {
         uint16_t instructionCode = (static_cast<uint16_t>(programBytes[i]) << 8) | programBytes[i + 1];
         Instruction tempInst(instructionCode);
@@ -66,12 +59,9 @@ bool Memory::loadProgram(const std::vector<uint8_t>& programBytes, int startAddr
             return false;
         }
     }
-
-    // Load into memory
     for (size_t i = 0; i < programBytes.size(); ++i) {
         cells[startAddress + i] = programBytes[i];
     }
-
     return true;
 }
 

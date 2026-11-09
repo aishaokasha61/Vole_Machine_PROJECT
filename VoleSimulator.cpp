@@ -1,9 +1,11 @@
 #include "VoleSimulator.h"
 #include <vector>
 
-// ==========================================
 // GUI METHODS (Used by MainWindow buttons)
-// ==========================================
+
+VoleSimulator::VoleSimulator() {
+    memory.setScreen(&screen);
+}
 
 bool VoleSimulator::loadProgramFromFile(const std::string& filename, int startAddress) {
     // 1. Validate address (Even and < FF)
