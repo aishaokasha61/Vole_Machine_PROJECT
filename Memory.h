@@ -1,17 +1,26 @@
 #pragma once
 #include <cstdint>
-#include <string>
+#include <vector>
+
+class Screen;
 
 class Memory {
 private:
     uint8_t cells[256];
+    Screen* screenPtr;
 
 public:
     Memory();
-    void clear();
-    uint8_t getCell(int address) const;
-    void setCell(int address, uint8_t value);
+    void setScreen(Screen* s);
 
-    bool loadProgram(const std::string& fileName, int startAddress);
+    uint8_t readCell(uint8_t address) const;
+    void writeCell(uint8_t address, uint8_t value);
+    void setCell(uint8_t address, uint8_t value);
+
+    void clear();
+    const uint8_t* getCells() const;
+
+
+    bool loadProgram(const std::vector<uint8_t>& programBytes, int startAddress);
     void dump() const;
 };

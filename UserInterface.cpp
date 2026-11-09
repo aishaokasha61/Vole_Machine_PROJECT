@@ -1,4 +1,4 @@
-#include "ConsoleUI.h"
+#include "UserInterface.h"
 #include "HexUtils.h"
 #include <iostream>
 #include <limits>
@@ -69,7 +69,7 @@ void ConsoleUI::displayState(const Memory& mem, const CPU& cpu, const Screen& sc
 
     cout << "\n--- Memory ---\n";
     for (int i = 0; i < 256; i++) {
-        cout << HexUtils::byteToHex(mem.getCell(i)) << " ";
+        cout << HexUtils::byteToHex(mem.readCell(i)) << " ";
         if ((i + 1) % 16 == 0) cout << "\n";
     }
 

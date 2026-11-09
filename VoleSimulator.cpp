@@ -1,5 +1,55 @@
 #include "VoleSimulator.h"
-#include <cstdint>
+#include <vector>
+
+// ==========================================
+// GUI METHODS (Used by MainWindow buttons)
+// ==========================================
+
+bool VoleSimulator::loadProgramFromFile(const std::string& filename, int startAddress) {
+    // 1. Validate address (Even and < FF)
+    if (startAddress < 0 || startAddress >= 0xFF || (startAddress % 2 != 0)) {
+        return false;
+    }
+
+    // 2. Use FileParser to read the file
+    std::vector<uint8_t> programBytes;
+    if (!parser.parseFile(filename, programBytes)) {
+        return false; // File error or invalid hex
+    }
+
+    // 3. Load into memory (Memory class checks for invalid opcodes)
+    if (!memory.loadProgram(programBytes, startAddress)) {
+        return false;
+    }
+
+    // 4. Reset CPU and Screen for the new program
+    cpu.reset(startAddress);
+    screen.clear();
+
+    return true;
+}
+
+void VoleSimulator::executeOneStep() {
+    if (!cpu.isHalted()) {
+        cpu.step(memory, screen);
+    }
+}
+
+void VoleSimulator::runAll() {
+    while (!cpu.isHalted()) {
+        cpu.step(memory, screen);
+    }
+}
+
+void VoleSimulator::resetMachine() {
+    cpu.reset(0);
+    memory.clear();
+    screen.clear();
+}
+
+// ==========================================
+// CONSOLE METHODS (Used for Part 2 / Text Mode)
+// ==========================================
 
 void VoleSimulator::start() {
     bool running = true;
@@ -26,7 +76,8 @@ void VoleSimulator::loadProgram() {
     std::string fileName = ui.askFileName();
     int address = ui.askAddress();
 
-    if (memory.loadProgram(fileName, address)) {
+    // Use the new method we wrote above!
+    if (loadProgramFromFile(fileName, address)) {
         ui.showMessage("Success");
     }
     else {
@@ -50,10 +101,11 @@ void VoleSimulator::runAtOnce() {
 }
 
 void VoleSimulator::runStepByStep() {
+    ui.displayState(memory, cpu, screen);
     while (!cpu.isHalted()) {
-        ui.displayState(memory, cpu, screen);
         ui.waitForEnter();
         cpu.step(memory, screen);
+        ui.displayState(memory, cpu, screen);
     }
-    ui.displayState(memory, cpu, screen);
+    ui.showMessage("Program had HALTED!");
 }

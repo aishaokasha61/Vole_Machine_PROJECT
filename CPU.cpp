@@ -14,8 +14,8 @@ void CPU::reset(int startAddress) {
 }
 
 void CPU::fetch(const Memory& memory) {
-    int firstByte = memory.getCell(programCounter);
-    int secondByte = memory.getCell(programCounter + 1);
+    int firstByte = memory.readCell(programCounter);
+    int secondByte = memory.readCell(programCounter + 1);
     instructionRegister = Instruction(static_cast<uint16_t>((firstByte << 8) | secondByte));
     programCounter = static_cast<uint8_t>(programCounter + 2);
 }
@@ -45,14 +45,14 @@ void CPU::execute(Memory& memory, Screen& screen) {
 
     switch (opcode) {
     case 0x1:
-        registers[registerIndex] = memory.getCell(operandByte);
+        registers[registerIndex] = memory.readCell(operandByte);
         break;
     case 0x2:
         registers[registerIndex] = operandByte;
         break;
     case 0x3:
         if (operandByte == 0xFF) {
-            screen.show(registers[registerIndex]);
+            screen.write(registers[registerIndex]);
         } else {
             memory.setCell(operandByte, registers[registerIndex]);
         }

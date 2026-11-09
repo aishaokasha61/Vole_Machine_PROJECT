@@ -1,47 +1,77 @@
 #include "Memory.h"
-#include "FileParser.h"
+#include "Screen.h"
+#include "Instruction.h"
 #include "HexUtils.h"
 #include <iostream>
 #include <vector>
+
+Memory::Memory() : screenPtr(nullptr) {
+    clear();
+}
+
+void Memory::setScreen(Screen* s) {
+    screenPtr = s;
+}
+
+// === CHANGE THIS: getCell -> readCell, int -> uint8_t ===
+uint8_t Memory::readCell(uint8_t address) const {
+    if (address < 256) {
+        return cells[address];
+    }
+    return 0;
+}
+
+void Memory::writeCell(uint8_t address, uint8_t value) {
+    if (address < 256) {
+        if (address == 0xFF) {
+            if (screenPtr) {
+                screenPtr->write(value);
+            }
+        } else {
+            cells[address] = value;
+        }
+    }
+}
+
+void Memory::setCell(uint8_t address, uint8_t value) {
+    writeCell(address, value);
+}
+
 void Memory::clear() {
     for (int i = 0; i < 256; i++) {
         cells[i] = 0;
     }
 }
 
-Memory::Memory() {
-    clear();
+const uint8_t* Memory::getCells() const {
+    return cells;
 }
 
-uint8_t Memory::getCell(int address) const {
-    if (address >= 0 && address < 256) {
-        return cells[address];
-    }
-    return 0;
-}
-
-void Memory::setCell(int address, uint8_t value) {
-    if (address >= 0 && address < 256) {
-        cells[address] = value;
-    }
-}
-bool Memory::loadProgram(const std::string& fileName, int startAddress) {
-    if (startAddress < 0 || startAddress > 255) {
+bool Memory::loadProgram(const std::vector<uint8_t>& programBytes, int startAddress) {
+    // Validate address
+    if (startAddress < 0 || startAddress >= 0xFF || (startAddress % 2 != 0)) {
         return false;
     }
 
-    std::vector<uint8_t> programBytes;
-    if (!FileParser::parseFile(fileName, programBytes)) {
-        return false;
-    }
-
+    // Check if program fits
     if (startAddress + programBytes.size() > 256) {
         return false;
     }
 
-    for (size_t index = 0; index < programBytes.size(); index++) {
-        cells[startAddress + index] = programBytes[index];
+    // Validate opcodes
+    for (size_t i = 0; i + 1 < programBytes.size(); i += 2) {
+        uint16_t instructionCode = (static_cast<uint16_t>(programBytes[i]) << 8) | programBytes[i + 1];
+        Instruction tempInst(instructionCode);
+        if (!tempInst.isValid()) {
+            return false;
+        }
     }
+
+    // Load into memory
+    for (size_t i = 0; i < programBytes.size(); ++i) {
+        cells[startAddress + i] = programBytes[i];
+    }
+
     return true;
 }
 
