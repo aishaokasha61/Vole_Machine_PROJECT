@@ -1,0 +1,8 @@
+//
+// Created by aishaokasha61 on 11/9/26.
+//
+
+#ifndef VOLE_MACHINE_PROJECT_MAINWINDOW_H
+#define VOLE_MACHINE_PROJECT_MAINWINDOW_H
+
+#endif //VOLE_MACHINE_PROJECT_MAINWINDOW_H
