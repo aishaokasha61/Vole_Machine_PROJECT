@@ -15,10 +15,8 @@ TEAM MEMBERS:
 Section: [S7/S8]
 
 ================================================================
-YOUTUBE VIDEO LINK: https://drive.google.com/drive/folders/1g7HOcrvLaZCFwont-_KtHrXKr6XjsqUZ?usp=sharing
+DRIVE VIDEO LINK: https://drive.google.com/drive/folders/1g7HOcrvLaZCFwont-_KtHrXKr6XjsqUZ?usp=sharing
 ================================================================
-[INSERT YOUR UNLISTED/PUBLIC YOUTUBE LINK HERE]
-(Note: The video includes the FCAI logo, team names, and a live demo)
 
 ================================================================
 HOW TO COMPILE AND RUN:
