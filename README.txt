@@ -1,6 +1,6 @@
 ================================================================
 Vole Machine Simulator - GUI Implementation (Part 3)
-Course: CS213 - Computer Science
+Course: CS213 - OOP
 Professor: Dr. Mohamed El-Ramly
 Faculty of Computer and Artificial Intelligence (FCAI)
 ================================================================
