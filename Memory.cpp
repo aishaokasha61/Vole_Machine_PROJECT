@@ -1,5 +1,5 @@
 #include "Memory.h"
-#include "Screen.h" // <--- CRITICAL: Must include Screen.h here!
+#include "Screen.h"
 #include "Instruction.h"
 #include "HexUtils.h"
 #include <iostream>
@@ -9,7 +9,7 @@ Memory::Memory() : screenPtr(nullptr) {
 }
 
 void Memory::setScreen(Screen* s) {
-    screenPtr = s;
+    screenPtr = s; // so memory can connect to screen
 }
 
 uint8_t Memory::readCell(uint8_t address) const {
@@ -52,7 +52,7 @@ bool Memory::loadProgram(const std::vector<uint8_t>& programBytes, int startAddr
     if (startAddress + programBytes.size() > 256) {
         return false;
     }
-    for (size_t i = 0; i + 1 < programBytes.size(); i += 2) {
+    for (size_t i = 0; i + 1 < programBytes.size(); i += 2) { // bec. each instruction is 16_bits == 2 bytes
         uint16_t instructionCode = (static_cast<uint16_t>(programBytes[i]) << 8) | programBytes[i + 1];
         Instruction tempInst(instructionCode);
         if (!tempInst.isValid()) {

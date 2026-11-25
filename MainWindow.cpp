@@ -112,9 +112,12 @@ void MainWindow::onStepClicked() {
 }
 
 void MainWindow::onRunClicked() {
-    bool running = true;
-    while(running) {
-        running = simulator.getCPU().step(simulator.getMemory(), simulator.getScreen());
+    if (simulator.getCPU().isHalted()) {
+        simulator.getCPU().reset(0); // Wake it up if it was halted
+    }
+    while(!simulator.getCPU().isHalted()) {
+        simulator.executeOneStep(); // Use the simulator's step method
+        updateUI();
         QApplication::processEvents();
     }
     updateUI();

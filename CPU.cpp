@@ -5,6 +5,8 @@ CPU::CPU() {
 }
 
 void CPU::reset(int startAddress) {
+    programCounter = startAddress;
+    halted = false;
     for (int index = 0; index < 16; index++) {
         registers[index] = 0;
     }

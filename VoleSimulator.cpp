@@ -1,7 +1,6 @@
 #include "VoleSimulator.h"
 #include <vector>
 
-// GUI METHODS (Used by MainWindow buttons)
 
 VoleSimulator::VoleSimulator() {
     memory.setScreen(&screen);

@@ -11,7 +11,7 @@ private:
 
 public:
     Memory();
-    void setScreen(Screen* s); // <--- THIS MUST BE HERE
+    void setScreen(Screen* s);
 
     uint8_t readCell(uint8_t address) const;
     void writeCell(uint8_t address, uint8_t value);
